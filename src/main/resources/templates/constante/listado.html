@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-4">
+<div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<h1>Constantes del sistema</h1><form class="card card-body mb-3" th:object="${constante}" th:action="@{/constante/guardar}" method="post"><div class="row g-2"><div class="col"><input class="form-control" th:field="*{atributo}" placeholder="Atributo" required></div><div class="col"><input class="form-control" th:field="*{valor}" placeholder="Valor"></div><div class="col-auto"><button class="btn btn-success">Guardar</button></div></div></form><table class="table table-striped"><thead><tr><th>ID</th><th>Atributo</th><th>Valor</th><th></th></tr></thead><tbody><tr th:each="c:${constantes}"><td th:text="${c.idConstante}"></td><td th:text="${c.atributo}"></td><td th:text="${c.valor}"></td><td><a class="btn btn-sm btn-outline-primary" th:href="@{/constante/modificar/{id}(id=${c.idConstante})}">Editar</a><form class="d-inline" method="post" th:action="@{/constante/eliminar/{id}(id=${c.idConstante})}"><button class="btn btn-sm btn-outline-danger">Eliminar</button></form></td></tr></tbody></table>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body></html>

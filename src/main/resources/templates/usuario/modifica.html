@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-4">
+<div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<h1>Modificar usuario</h1><form class="card card-body" th:object="${usuario}" th:action="@{/usuario/guardar}" method="post"><input type="hidden" th:field="*{idUsuario}"><input type="hidden" th:field="*{password}"><div class="mb-3"><label>Usuario</label><input class="form-control" th:field="*{username}" required></div><div class="mb-3"><label>Nombre</label><input class="form-control" th:field="*{nombre}"></div><div class="mb-3"><label>Apellidos</label><input class="form-control" th:field="*{apellidos}"></div><div class="mb-3"><label>Correo</label><input class="form-control" th:field="*{correo}" type="email"></div><div class="mb-3"><label>Teléfono</label><input class="form-control" th:field="*{telefono}"></div><div class="mb-3"><label>Rol</label><select class="form-select" name="rol"><option th:each="r:${roles}" th:value="${r.nombre}" th:text="${r.nombre}" th:selected="${usuario.roles.contains(r)}"></option></select></div><div class="form-check mb-3"><input class="form-check-input" type="checkbox" th:field="*{activo}"><label class="form-check-label">Activo</label></div><button class="btn btn-primary">Guardar</button></form>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body></html>

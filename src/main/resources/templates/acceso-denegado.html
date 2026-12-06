@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-4">
+<div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<div class="alert alert-warning"><h2>Acceso denegado</h2><p>No tienes permisos para ingresar a esta sección.</p><a class="btn btn-primary" th:href="@{/}">Volver a inicio</a></div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body></html>

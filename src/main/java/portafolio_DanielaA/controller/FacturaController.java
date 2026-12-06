@@ -1,0 +1,3 @@
+package portafolio_DanielaA.controller;
+import portafolio_DanielaA.service.FacturaService; import org.springframework.security.core.Authentication; import org.springframework.stereotype.Controller; import org.springframework.ui.Model; import org.springframework.web.bind.annotation.*;
+@Controller @RequestMapping("/factura") public class FacturaController {private final FacturaService facturas;public FacturaController(FacturaService f){facturas=f;}@GetMapping("/listado") public String listado(Authentication a,Model m){m.addAttribute("facturas",facturas.facturasUsuario(a.getName()));return "factura/listado";}}

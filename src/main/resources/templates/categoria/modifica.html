@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}">
+
+    <title>Modificar categoría</title>
+
+</head>
+
+<body>
+
+    <header th:replace="~{general/fragmentos :: header}"></header>
+
+    <section class="container mt-4">
+
+        <h2>Modificar categoría</h2>
+
+        <form th:action="@{/categoria/guardar}"
+
+              th:object="${categoria}"
+
+              method="post"
+
+              enctype="multipart/form-data">
+
+            <input type="hidden" th:field="*{idCategoria}"/>
+
+            <div class="mb-3">
+
+                <label for="descripcion" class="form-label">Descripción</label>
+
+                <input type="text"
+
+                       id="descripcion"
+
+                       th:field="*{descripcion}"
+
+                       class="form-control"
+
+                       maxlength="50"
+
+                       required/>
+
+            </div>
+
+            <div class="form-check mb-3">
+
+                <input type="checkbox"
+
+                       id="activo"
+
+                       th:field="*{activo}"
+
+                       class="form-check-input"/>
+
+                <label for="activo" class="form-check-label">Activo</label>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="imagenFile" class="form-label">Imagen</label>
+
+                <input type="file"
+
+                       id="imagenFile"
+
+                       name="imagenFile"
+
+                       class="form-control"
+
+                       accept="image/*"
+
+                       onchange="mostrarImagen(this)"/>
+
+            </div>
+
+            <div class="mb-3"
+
+                 th:if="${categoria.rutaImagen != null}">
+
+                <p>Imagen actual:</p>
+
+                <img id="imagenActual"
+
+                     th:src="${categoria.rutaImagen}"
+
+                     alt="Imagen de la categoría"
+
+                     style="max-width: 200px;"/>
+
+            </div>
+
+            <div class="mb-3">
+
+                <img id="blah"
+
+                     src="#"
+
+                     alt="Vista previa"
+
+                     style="max-width: 200px; display: none;"/>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+
+                Guardar cambios
+
+            </button>
+
+            <a th:href="@{/categoria/listado}" class="btn btn-secondary">
+
+                Cancelar
+
+            </a>
+
+        </form>
+
+    </section>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    <script>
+
+        function mostrarImagen(input) {
+
+            if (input.files && input.files[0]) {
+
+                const lector = new FileReader();
+
+                lector.onload = function(e) {
+
+                    const imagen = document.getElementById('blah');
+
+                    imagen.src = e.target.result;
+
+                    imagen.style.display = 'block';
+
+                };
+
+                lector.readAsDataURL(input.files[0]);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
