@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>iFrames | TechShop</title>
+    </head>
+
+    <body>
+
+        <!-- Menú y encabezado de TechShop -->
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <!-- Contenido principal -->
+        <main class="container my-5">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Uso de iFrames</h2>
+
+                <p class="text-muted">
+                    Incorporación de contenido externo e interno
+                    dentro de nuestro sitio web.
+                </p>
+            </div>
+
+            <!-- Sitio web interno -->
+            <section class="card shadow-sm mb-4">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Sitio Web Interno</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Visualización del listado de productos
+                        de nuestra tienda TechShop.
+                    </p>
+
+                    <div class="iframe-container">
+                        <iframe
+                            src="/producto/listado"
+                            title="Listado de productos TechShop"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Video de YouTube -->
+            <section class="card shadow-sm mb-4">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Video de YouTube</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Reproducción de un video relacionado
+                        con tecnología y contenido digital.
+                    </p>
+
+                    <div class="ratio ratio-16x9">
+                        <iframe
+                            src="https://www.youtube.com/embed/rTo6WP_ePqk"
+                            title="Video de tecnología"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Google Maps -->
+            <section class="card shadow-sm mb-4">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Ubícanos</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Consulta la ubicación de la Universidad
+                        Fidélitas en Costa Rica.
+                    </p>
+
+                    <div class="iframe-container">
+                        <iframe
+                            src="https://www.google.com/maps?q=Universidad%20Fid%C3%A9litas%20Costa%20Rica&output=embed"
+                            title="Ubicación en Google Maps"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Pie de página de TechShop -->
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+        <!-- Estilos propios de esta página -->
+        <style>
+            body {
+                background-color: #f8f9fa;
+            }
+
+            .card {
+                border: none;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            .card-header {
+                padding: 15px 20px;
+            }
+
+            .card-body {
+                padding: 20px;
+            }
+
+            .iframe-container {
+                width: 100%;
+                height: 450px;
+                overflow: hidden;
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
+                background-color: #ffffff;
+            }
+
+            .iframe-container iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+            .ratio iframe {
+                border-radius: 8px;
+            }
+
+            @media (max-width: 768px) {
+c                .iframe-container {
+                    height: 350px;
+                }
+            }
+        </style>
+
+    </body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>Consulta por precio</title>
+    </head>
+
+    <body>
+
+        <!-- Encabezado general del proyecto -->
+        <header th:replace="~{general/fragmentos :: header}">
+        </header>
+
+        <main class="container py-5">
+
+            <!-- Título de la página -->
+            <div class="text-center mb-4">
+                <h1 class="text-primary fw-bold">
+                    Consulta de productos por precio
+                </h1>
+
+                <p class="text-muted">
+                    Encuentra productos según el rango de precio que deseas.
+                </p>
+            </div>
+
+            <!-- Tarjeta del formulario -->
+            <div class="row justify-content-center">
+
+                <div class="col-12 col-md-8 col-lg-6">
+
+                    <div class="card shadow border-0 rounded-3 mb-4">
+
+                        <div class="card-header bg-primary text-white text-center py-3">
+                            <h4 class="mb-0">
+                                Buscar productos
+                            </h4>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <form th:action="@{/consultas/precio}" method="get">
+
+                                <!-- Precio mínimo -->
+                                <div class="mb-3">
+
+                                    <label for="precioMin" class="form-label fw-semibold">
+                                        Precio mínimo
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           id="precioMin"
+                                           name="precioMin"
+                                           min="0"
+                                           step="0.01"
+                                           th:value="${precioMin}"
+                                           placeholder="Ingrese el precio mínimo"
+                                           required>
+
+                                </div>
+
+                                <!-- Precio máximo -->
+                                <div class="mb-3">
+
+                                    <label for="precioMax" class="form-label fw-semibold">
+                                        Precio máximo
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           id="precioMax"
+                                           name="precioMax"
+                                           min="0"
+                                           step="0.01"
+                                           th:value="${precioMax}"
+                                           placeholder="Ingrese el precio máximo"
+                                           required>
+
+                                </div>
+
+                                <!-- Tipo de consulta -->
+                                <div class="mb-4">
+
+                                    <label for="tipoConsulta" class="form-label fw-semibold">
+                                        Tipo de consulta
+                                    </label>
+
+                                    <select class="form-select"
+                                            id="tipoConsulta"
+                                            name="tipoConsulta">
+
+                                        <option value="DERIVADA"
+                                                th:selected="${tipoConsulta == 'DERIVADA'}">
+                                            Método derivado
+                                        </option>
+
+                                        <option value="JPQL"
+                                                th:selected="${tipoConsulta == 'JPQL'}">
+                                            JPQL
+                                        </option>
+
+                                        <option value="SQL"
+                                                th:selected="${tipoConsulta == 'SQL'}">
+                                            SQL nativo
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- Botón -->
+                                <div class="d-grid">
+
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-search"></i>
+                                        Buscar productos
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="row justify-content-center"
+                 th:if="${busquedaRealizada}">
+
+                <div class="col-12 col-lg-10">
+
+                    <div class="card shadow border-0 rounded-3">
+
+                        <div class="card-header bg-primary text-white py-3">
+                            <h4 class="mb-0 text-center">
+                                Productos encontrados
+                            </h4>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <!-- Mensaje si no hay productos -->
+                            <div class="alert alert-warning text-center"
+                                 th:if="${#lists.isEmpty(productos)}">
+
+                                No se encontraron productos dentro de ese rango de precios.
+
+                            </div>
+
+                            <!-- Tabla de productos -->
+                            <div class="table-responsive"
+                                 th:if="${!#lists.isEmpty(productos)}">
+
+                                <table class="table table-hover table-striped align-middle">
+
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Descripción</th>
+                                            <th>Precio</th>
+                                            <th>Existencias</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr th:each="producto : ${productos}">
+
+                                            <td th:text="${producto.descripcion}">
+                                                Producto
+                                            </td>
+
+                                            <td th:text="${producto.detalle}">
+                                                Descripción
+                                            </td>
+
+                                            <td class="fw-semibold text-primary">
+                                                ₡<span th:text="${producto.precio}">
+                                                    0.00
+                                                </span>
+                                            </td>
+
+                                            <td th:text="${producto.existencias}">
+                                                0
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Pie de página general -->
+        <footer th:replace="~{general/fragmentos :: footer}">
+        </footer>
+
+    </body>
+</html>

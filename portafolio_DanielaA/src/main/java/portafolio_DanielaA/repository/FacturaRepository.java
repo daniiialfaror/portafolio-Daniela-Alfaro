@@ -1,0 +1,20 @@
+package portafolio_DanielaA.repository;
+
+import portafolio_DanielaA.domain.Factura;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface FacturaRepository extends JpaRepository<Factura, Integer> {
+
+    // Consulta para cargar la factura, su usuario,
+    // sus ventas y los productos de esas ventas.
+    @Query("SELECT f FROM Factura f "
+            + "LEFT JOIN FETCH f.usuario u "
+            + "LEFT JOIN FETCH f.ventas v "
+            + "LEFT JOIN FETCH v.producto p "
+            + "WHERE f.idFactura = :idFactura")
+    Optional<Factura> findByIdFacturaConDetalle(
+            @Param("idFactura") Integer idFactura);
+}

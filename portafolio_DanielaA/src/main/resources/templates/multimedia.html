@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <title>TechShop - Multimedia</title>
+        <meta charset="UTF-8"/>
+        <link href="/css/estilos.css" rel="stylesheet" type="text/css"/>
+    </head>
+
+    <body>
+
+        <!-- Menú principal -->
+        <header>
+            <nav>
+                <a class="logo nav-link" href="/">TechShop</a>
+
+                <ul class="nav-menu">
+                    <li class="nav-menu-item">
+                        <a class="nav-link menu-item" href="/ejemplo2">
+                            Mis Autos
+                        </a>
+                    </li>
+
+                    <li class="nav-menu-item">
+                        <a class="nav-link menu-item" href="/multimedia">
+                            Multimedia
+                        </a>
+                    </li>
+
+                    <li class="nav-menu-item">
+                        <a class="nav-link menu-item" href="/iframes">
+                            iFrames
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Encabezado de Multimedia -->
+        <aside class="encabezado-multimedia">
+            <h1>Multimedia</h1>
+            <p>Incorporación de recursos multimedia en TechShop.</p>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="contenido-multimedia">
+
+            <h2>Uso de Multimedia</h2>
+
+            <div class="multimedia-grid">
+
+                <!-- Tarjeta de música -->
+                <article class="multimedia-card">
+
+                    <div class="card-header">
+                        <h3>Música Celta</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>Escuchá nuestra selección de música.</p>
+
+                        <audio controls>
+                            <source src="/audios/musica.mp3"
+                                    type="audio/mpeg">
+
+                            Tu navegador no admite la reproducción de audio.
+                        </audio>
+
+                    </div>
+
+                </article>
+
+                <!-- Tarjeta de video -->
+                <article class="multimedia-card">
+
+                    <div class="card-header">
+                        <h3>Película de Acción</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>Disfrutá de nuestro contenido audiovisual.</p>
+
+                        <video controls>
+                            <source src="/videos/torpedo.mp4"
+                                    type="video/mp4">
+
+                            Tu navegador no admite la reproducción de video.
+                        </video>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </main>
+
+        <!-- Pie de página -->
+        <footer>
+            Todos los Derechos Reservados TechShop 2025 &COPY;
+        </footer>
+
+        <!-- Estilos de Multimedia -->
+        <style>
+
+            /* Fondo general */
+            body {
+                background-color: #f8f9fa;
+                margin: 0;
+            }
+
+            /* Encabezado verde */
+            aside.encabezado-multimedia {
+                background-color: #198754;
+                color: white;
+                text-align: center;
+                padding: 35px 20px;
+
+                /* Corrección del aside definido en estilos.css */
+                float: none !important;
+                width: 100% !important;
+                height: auto !important;
+                clear: both;
+                box-sizing: border-box;
+                position: relative;
+                display: block;
+                margin: 0;
+            }
+
+            .encabezado-multimedia h1 {
+                margin: 0 0 10px 0;
+                color: white;
+            }
+
+            .encabezado-multimedia p {
+                margin: 0;
+                color: white;
+            }
+
+            /* Contenedor principal */
+            .contenido-multimedia {
+                max-width: 1100px;
+                margin: 40px auto;
+                padding: 0 20px;
+                box-sizing: border-box;
+            }
+
+            /* Título principal */
+            .contenido-multimedia > h2 {
+                text-align: center;
+                margin-bottom: 30px;
+                color: #212529;
+            }
+
+            /* Distribución de las tarjetas */
+            .multimedia-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 25px;
+                align-items: stretch;
+            }
+
+            /* Tarjetas */
+            .multimedia-card {
+                background-color: white;
+                border-radius: 10px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+                min-width: 0;
+            }
+
+            /* Encabezado de las tarjetas */
+            .multimedia-card .card-header {
+                background-color: #212529;
+                color: white;
+                padding: 15px 20px;
+            }
+
+            .multimedia-card .card-header h3 {
+                color: white;
+                margin: 0;
+                font-size: 20px;
+            }
+
+            /* Contenido de las tarjetas */
+            .multimedia-card .card-body {
+                padding: 25px;
+            }
+
+            .multimedia-card .card-body p {
+                color: #6c757d;
+                margin-top: 0;
+                margin-bottom: 20px;
+            }
+
+            /* Reproductor de música */
+            audio {
+                width: 100%;
+                max-width: 100%;
+                margin-top: 15px;
+            }
+
+            /* Reproductor de video */
+            video {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                max-height: 300px;
+                background-color: black;
+                border-radius: 8px;
+                margin-top: 15px;
+            }
+
+            /* Pie de página */
+            footer {
+                background-color: #0dcaf0;
+                color: #212529;
+                text-align: center;
+                padding: 20px;
+                margin-top: 40px;
+                clear: both;
+            }
+
+            /* Adaptación para celulares */
+            @media (max-width: 768px) {
+
+                .multimedia-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .contenido-multimedia {
+                    margin: 25px auto;
+                }
+
+                .multimedia-card .card-body {
+                    padding: 20px;
+                }
+
+            }
+
+        </style>
+
+    </body>
+</html>

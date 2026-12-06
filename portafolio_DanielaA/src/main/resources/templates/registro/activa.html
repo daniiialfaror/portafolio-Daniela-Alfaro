@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<section class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-header text-center">
+                    <h3>Activar cuenta</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/registro/activar}"
+                          th:object="${usuario}"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <input type="hidden"
+                               th:field="*{username}">
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Nueva contraseña
+                            </label>
+
+                            <input type="password"
+                                   th:field="*{password}"
+                                   class="form-control"
+                                   id="password"
+                                   required
+                                   minlength="8">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Confirmar contraseña
+                            </label>
+
+                            <input type="password"
+                                   id="confirmarPassword"
+                                   class="form-control"
+                                   required
+                                   minlength="8">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Imagen de perfil (opcional)
+                            </label>
+
+                            <input type="file"
+                                   name="imagenFile"
+                                   class="form-control"
+                                   accept="image/*">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Activar cuenta
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function (event) {
+
+        const password = document.getElementById("password").value;
+        const confirmar = document.getElementById("confirmarPassword").value;
+
+        if (password !== confirmar) {
+            event.preventDefault();
+            alert("Las contraseñas no coinciden.");
+        }
+
+    });
+</script>
+
+</body>
+</html>

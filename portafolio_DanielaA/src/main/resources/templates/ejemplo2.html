@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <title>TechShop - Mis Autos</title>
+        <meta charset="UTF-8"/>
+        <link href="/css/estilos.css" rel="stylesheet" type="text/css"/>
+    </head>
+
+    <body class="pagina-autos">
+
+        <!-- Menú principal -->
+        <header>
+            <nav>
+                <a class="logo nav-link" href="/">TechShop</a>
+
+                <ul class="nav-menu">
+                    <li class="nav-menu-item">
+                        <a class="nav-link menu-item" href="/ejemplo2">
+                            Mis Autos
+                        </a>
+                    </li>
+
+                    <li class="nav-menu-item">
+                        <a class="nav-link menu-item" href="/multimedia">
+                            Multimedia
+                        </a>
+                    </li>
+
+                    <li class="nav-menu-item">
+                        <a class="nav-link menu-item" href="/iframes">
+                            iFrames
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Encabezado de Mis Autos -->
+        <div class="autos-hero">
+            <h1>Mis Autos</h1>
+            <p>Los autos que en mi subconsciente llevo todos los días...</p>
+        </div>
+
+        <!-- Contenido principal -->
+        <main class="autos-contenido">
+
+            <h2>Mis autos favoritos</h2>
+
+            <div class="autos-grid">
+
+                <!-- Auto del lunes -->
+                <article class="auto-card">
+
+                    <div class="auto-card-header">
+                        <h3>Lunes</h3>
+                    </div>
+
+                    <div class="auto-card-body">
+                        <img src="/img/lunes.jpg"
+                             alt="Auto favorito del lunes"/>
+                    </div>
+
+                </article>
+
+                <!-- Auto del martes -->
+                <article class="auto-card">
+
+                    <div class="auto-card-header">
+                        <h3>Martes</h3>
+                    </div>
+
+                    <div class="auto-card-body">
+                        <img src="/img/martes.jpg"
+                             alt="Auto favorito del martes"/>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </main>
+
+        <!-- Pie de página -->
+        <footer>
+            Todos los Derechos Reservados TechShop 2025 &COPY;
+        </footer>
+
+        <!-- Estilos específicos de Mis Autos -->
+        <style>
+
+            body.pagina-autos {
+                background-color: #f8f9fa !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Encabezado verde */
+            .autos-hero {
+                display: block !important;
+                position: static !important;
+                float: none !important;
+                clear: both !important;
+
+                width: 100% !important;
+                height: auto !important;
+                box-sizing: border-box !important;
+
+                background-color: #198754 !important;
+                color: white !important;
+                text-align: center !important;
+
+                padding: 35px 20px !important;
+                margin: 0 !important;
+            }
+
+            .autos-hero h1 {
+                color: white !important;
+                margin: 0 0 10px 0 !important;
+                padding: 0 !important;
+            }
+
+            .autos-hero p {
+                color: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Contenido principal */
+            .autos-contenido {
+                display: block !important;
+                position: static !important;
+                float: none !important;
+                clear: both !important;
+
+                width: 100% !important;
+                max-width: 1100px !important;
+                box-sizing: border-box !important;
+
+                margin: 35px auto !important;
+                padding: 0 20px !important;
+            }
+
+            .autos-contenido > h2 {
+                display: block !important;
+                position: static !important;
+
+                color: #212529 !important;
+                text-align: center !important;
+
+                margin: 0 0 30px 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Distribución de tarjetas */
+            .autos-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 25px !important;
+                align-items: stretch !important;
+            }
+
+            /* Tarjetas */
+            .auto-card {
+                display: block !important;
+                position: static !important;
+
+                background-color: white !important;
+                border-radius: 10px !important;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+
+                overflow: hidden !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* Encabezado de tarjetas */
+            .auto-card-header {
+                background-color: #212529 !important;
+                color: white !important;
+
+                padding: 15px 20px !important;
+                margin: 0 !important;
+            }
+
+            .auto-card-header h3 {
+                color: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                font-size: 20px !important;
+            }
+
+            /* Imágenes */
+            .auto-card-body {
+                padding: 25px !important;
+                text-align: center !important;
+                background-color: white !important;
+            }
+
+            .auto-card-body img {
+                display: block !important;
+
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 300px !important;
+
+                object-fit: contain !important;
+                border-radius: 8px !important;
+
+                margin: 0 auto !important;
+                padding: 0 !important;
+            }
+
+            /* Pie de página */
+            .pagina-autos footer {
+                display: block !important;
+                position: relative !important;
+                float: none !important;
+                clear: both !important;
+
+                width: 100% !important;
+                box-sizing: border-box !important;
+
+                background-color: #0dcaf0 !important;
+                color: #212529 !important;
+
+                text-align: center !important;
+                padding: 20px !important;
+                margin: 40px 0 0 0 !important;
+            }
+
+            /* Diseño para celulares */
+            @media (max-width: 768px) {
+
+                .autos-grid {
+                    grid-template-columns: 1fr !important;
+                }
+
+                .autos-contenido {
+                    margin: 25px auto !important;
+                }
+
+                .auto-card-body {
+                    padding: 20px !important;
+                }
+
+                .auto-card-body img {
+                    height: auto !important;
+                    max-height: 300px !important;
+                }
+
+            }
+
+        </style>
+
+    </body>
+</html>

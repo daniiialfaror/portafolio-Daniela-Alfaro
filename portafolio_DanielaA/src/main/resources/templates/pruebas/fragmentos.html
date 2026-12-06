@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Fragmentos de consultas</title>
+    <meta charset="UTF-8"/>
+</head>
+
+<body>
+
+    <!-- Fragmento de pestañas por categoría -->
+    <section th:fragment="tabs" class="container mt-4">
+
+        <ul class="nav nav-tabs justify-content-center">
+
+            <li class="nav-item"
+                th:each="categoria : ${categorias}">
+
+                <a class="nav-link"
+                   th:href="@{/(idCategoria=${categoria.idCategoria})}"
+                   th:classappend="${categoria.idCategoria == idCategoria} ? 'active' : ''">
+
+                    <span th:text="${categoria.descripcion}"></span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- Fragmento de formularios de consulta -->
+    <section th:fragment="consultas" class="container mt-4">
+
+        <div class="row">
+
+            <!-- Consulta derivada -->
+            <div th:replace="~{pruebas/fragmentos :: formConsulta(
+                    'bg-primary',
+                    'Consulta derivada',
+                    '/consultas/precio?tipoConsulta=DERIVADA')}">
+            </div>
+
+            <!-- Consulta JPQL -->
+            <div th:replace="~{pruebas/fragmentos :: formConsulta(
+                    'bg-success',
+                    'Consulta JPQL',
+                    '/consultas/precio?tipoConsulta=JPQL')}">
+            </div>
+
+            <!-- Consulta SQL -->
+            <div th:replace="~{pruebas/fragmentos :: formConsulta(
+                    'bg-danger',
+                    'Consulta SQL',
+                    '/consultas/precio?tipoConsulta=SQL')}">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Fragmento de tarjetas de productos -->
+    <section th:fragment="tarjetas" class="container mt-4">
+
+        <div class="row">
+
+            <!-- Tarjeta de cada producto -->
+            <div class="col-md-4 col-lg-3 mb-4"
+                 th:each="producto : ${productos}">
+
+                <div class="card h-100 shadow-sm tarjeta-producto">
+
+                    <!-- Imagen del producto -->
+                    <img th:if="${producto.rutaImagen != null
+                                 and !producto.rutaImagen.isEmpty()}"
+                         th:src="${producto.rutaImagen}"
+                         class="card-img-top"
+                         alt="Imagen del producto"
+                         style="height: 180px; object-fit: contain;"/>
+
+                    <!-- Descripción -->
+                    <div class="card-header bg-light">
+
+                        <h5 class="card-title mb-0"
+                            th:text="${producto.descripcion}">
+                        </h5>
+
+                    </div>
+
+                    <!-- Detalle del producto -->
+                    <div class="card-body">
+
+                        <p class="card-text"
+                           th:text="${producto.detalle}">
+                        </p>
+
+                        <!-- Precio -->
+                        <p class="fw-bold text-primary">
+
+                            ₡
+                            <span th:text="${#numbers.formatDecimal(
+                                      producto.precio, 1, 2, 'POINT', 'COMMA')}">
+                            </span>
+
+                        </p>
+
+                        <!-- Existencias -->
+                        <p>
+                            Existencias:
+                            <span th:text="${producto.existencias}"></span>
+                        </p>
+
+                        <!-- Estado -->
+                        <span th:if="${producto.activo}"
+                              class="badge bg-success">
+                            Activo
+                        </span>
+
+                        <span th:unless="${producto.activo}"
+                              class="badge bg-secondary">
+                            Inactivo
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Mensaje cuando no hay productos -->
+            <div th:if="${#lists.isEmpty(productos)}"
+                 class="col-12">
+
+                <div class="alert alert-info text-center">
+                    No hay productos para esta categoría.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

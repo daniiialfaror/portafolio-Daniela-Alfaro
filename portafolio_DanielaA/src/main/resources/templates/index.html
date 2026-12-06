@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+
+    <!-- Configuración del encabezado -->
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <!-- Menú principal -->
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <!-- Contenido principal -->
+        <main>
+
+            <!-- Categorías y productos -->
+            <section class="container py-4">
+
+                <!-- Pestañas de categorías -->
+                <div th:replace="~{consultas/fragmentos :: tabs}">
+                </div>
+
+                <!-- Tarjetas de productos -->
+                <div th:replace="~{consultas/fragmentos :: tarjetas}">
+                </div>
+
+            </section>
+
+            <!-- Sección multimedia -->
+            <section class="container py-5">
+
+                <div class="text-center mb-4">
+
+                    <h2 class="text-primary fw-bold">
+                        Multimedia
+                    </h2>
+
+                    <p class="text-muted">
+                        Conoce más sobre nuestros productos.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Imagen lunes -->
+                    <div class="col-12 col-md-6">
+
+                        <div class="card shadow-sm h-100">
+
+                            <div class="card-header bg-primary text-white">
+                                Imagen del lunes
+                            </div>
+
+                            <div class="card-body text-center">
+
+                                <img th:src="@{/lunes.jpg}"
+                                     class="img-fluid rounded"
+                                     alt="Imagen del lunes"/>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Imagen martes -->
+                    <div class="col-12 col-md-6">
+
+                        <div class="card shadow-sm h-100">
+
+                            <div class="card-header bg-primary text-white">
+                                Imagen del martes
+                            </div>
+
+                            <div class="card-body text-center">
+
+                                <img th:src="@{/martes.jpg}"
+                                     class="img-fluid rounded"
+                                     alt="Imagen del martes"/>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Video -->
+                    <div class="col-12">
+
+                        <div class="card shadow-sm">
+
+                            <div class="card-header bg-primary text-white">
+                                Video
+                            </div>
+
+                            <div class="card-body">
+
+                                <video controls
+                                       class="w-100"
+                                       style="max-height: 500px;">
+
+                                    <source th:src="@{/videos/torpedo.mp4}"
+                                            type="video/mp4"/>
+
+                                    Tu navegador no soporta videos.
+
+                                </video>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Pie de página -->
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+        <!-- Archivo JavaScript -->
+        <script th:src="@{/js/validaciones.js}"></script>
+
+    </body>
+
+</html>

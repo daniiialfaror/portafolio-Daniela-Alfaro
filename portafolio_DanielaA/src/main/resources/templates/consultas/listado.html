@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+    <header th:replace="~{general/fragmentos :: header}"></header>
+
+    <main class="container py-4">
+
+        <h2 class="mb-4">Productos</h2>
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+                Productos por categoría
+            </div>
+
+            <div class="card-body">
+
+                <!-- Formulario para seleccionar categoría -->
+                <form th:action="@{/consultas/listado}"
+                      method="get">
+
+                    <div class="mb-3">
+
+                        <label for="idCategoria"
+                               class="form-label">
+
+                            Seleccione una categoría
+
+                        </label>
+
+                        <select class="form-select"
+                                id="idCategoria"
+                                name="idCategoria"
+                                required>
+
+                            <option value="">
+                                Seleccione una categoría
+                            </option>
+
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.idCategoria}"
+                                    th:text="${categoria.descripcion}"
+                                    th:selected="${idCategoria != null and idCategoria == categoria.idCategoria}">
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Consultar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Resultados de la consulta -->
+        <div th:if="${productos != null}"
+             class="mt-4">
+
+            <h3 class="mb-3">
+                Resultados de la consulta
+            </h3>
+
+            <!-- No hay productos -->
+            <div th:if="${#lists.isEmpty(productos)}"
+                 class="alert alert-warning">
+
+                No hay productos registrados en esta categoría.
+
+            </div>
+
+            <!-- Tarjetas de productos -->
+            <div th:if="${!#lists.isEmpty(productos)}">
+
+                <div th:replace="~{consultas/fragmentos :: tarjetas}"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>
